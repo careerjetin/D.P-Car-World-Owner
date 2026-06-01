@@ -12,9 +12,9 @@ const TestimonialsSection = () => (
         {siteContent.testimonials.map((item, idx) => (
           <motion.article key={item.name} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ delay: idx * 0.08 }} className="glass rounded-[24px] p-5">
             <div className="mb-3 flex items-center gap-1 text-accent">{Array.from({ length: item.rating }).map((_, i) => <Star key={i} size={14} fill="currentColor" />)}</div>
-            <p className="text-sm text-white/80">"{item.quote}"</p>
+            <p className="text-sm text-white/95">"{item.quote}"</p>
             <p className="mt-4 text-sm font-semibold text-white">{item.name}</p>
-            <p className="text-xs text-white/65">{item.location} • {item.vehicle}</p>
+            <p className="text-xs text-white/92">{item.location} • {item.vehicle}</p>
           </motion.article>
         ))}
       </div>

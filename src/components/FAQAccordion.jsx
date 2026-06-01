@@ -6,15 +6,16 @@ const FAQAccordion = ({ faqs, openIndex, setOpenIndex }) => (
     {faqs.map((faq, index) => {
       const isOpen = index === openIndex;
       return (
-        <article key={faq.question} className="glass rounded-xl2">
+        <article key={faq.question} className="glass rounded-xl2 text-white">
           <button
             type="button"
-            className="flex w-full items-center justify-between px-4 py-4 text-left text-sm font-semibold text-white md:text-base"
+            className="flex w-full items-center justify-between px-4 py-4 text-left text-base font-bold [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] md:text-lg"
+            style={{ color: "#FFFFFF" }}
             onClick={() => setOpenIndex(isOpen ? null : index)}
             aria-expanded={isOpen}
           >
             {faq.question}
-            <ChevronDown size={18} className={`transition ${isOpen ? "rotate-180 text-primary" : ""}`} />
+            <ChevronDown size={18} className={`transition ${isOpen ? "rotate-180 text-primary" : "text-white"}`} />
           </button>
           <AnimatePresence initial={false}>
             {isOpen && (
@@ -25,7 +26,7 @@ const FAQAccordion = ({ faqs, openIndex, setOpenIndex }) => (
                 transition={{ duration: 0.26 }}
                 className="overflow-hidden"
               >
-                <p className="px-4 pb-4 text-sm text-white/80">{faq.answer}</p>
+                <p className="px-4 pb-4 text-sm" style={{ color: "#FFFFFF" }}>{faq.answer}</p>
               </motion.div>
             )}
           </AnimatePresence>

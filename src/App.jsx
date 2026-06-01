@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { MessageCircle, PhoneCall, Volume2, VolumeX } from "lucide-react";
+import { Instagram, PhoneCall, Volume2, VolumeX } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import CTA from "./components/CTA";
@@ -11,8 +11,10 @@ import Toast from "./components/Toast";
 import ServicesSection from "./components/sections/ServicesSection";
 import AboutSection from "./components/sections/AboutSection";
 import TestimonialsSection from "./components/sections/TestimonialsSection";
+import WhatsAppIcon from "./components/WhatsAppIcon";
 import siteContent from "./data/siteContent";
 import useActiveSection from "./hooks/useActiveSection";
+import { buildLeadMessage, buildMailToUrl, buildWhatsAppUrl } from "./utils/contactLinks";
 
 const filters = ["All", "Hatchback", "SUV", "Sedan", "EV"];
 
@@ -23,7 +25,7 @@ const App = () => {
   const [mutedMap, setMutedMap] = useState({ 0: true, 1: true, 2: true });
   const reduceMotion = useReducedMotion();
 
-  const ids = ["home", "benefits", "vehicles", "how-it-works", "faq", "contact"];
+  const ids = ["home", "benefits", "about", "vehicles", "how-it-works", "faq", "contact"];
   const activeSection = useActiveSection(ids);
 
   const filteredVehicles = useMemo(() => {
@@ -34,6 +36,24 @@ const App = () => {
   const setToastWithDismiss = (nextToast) => {
     setToast(nextToast);
     setTimeout(() => setToast(null), 3000);
+  };
+
+  const handleVehicleBookNow = (vehicle) => {
+    const message = buildLeadMessage({
+      source: "Vehicle Card",
+      vehicleName: vehicle.name,
+      vehiclePrice: vehicle.price,
+    });
+
+    const whatsappUrl = buildWhatsAppUrl(siteContent.contact.whatsapp, message);
+    const mailtoUrl = buildMailToUrl(
+      siteContent.contact.email,
+      `Vehicle Inquiry - ${vehicle.name}`,
+      message
+    );
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    window.location.href = mailtoUrl;
   };
 
   return (
@@ -53,7 +73,7 @@ const App = () => {
                 className="glass rounded-[22px] p-5 text-center"
               >
                 <p className="text-3xl font-bold text-primary">{item.value}{item.suffix}</p>
-                <p className="mt-1 text-sm text-white/75">{item.label}</p>
+                <p className="mt-1 text-sm text-white/95">{item.label}</p>
               </motion.article>
             ))}
           </div>
@@ -70,7 +90,7 @@ const App = () => {
                 <button
                   key={item}
                   onClick={() => setFilter(item)}
-                  className={`rounded-full px-4 py-2 text-sm transition ${filter === item ? "bg-primary text-black" : "bg-white/5 text-white/80 hover:bg-primary/20"}`}
+                  className={`rounded-full px-4 py-2 text-sm transition ${filter === item ? "bg-primary text-black" : "bg-white/5 text-white/95 hover:bg-primary/20"}`}
                 >
                   {item}
                 </button>
@@ -84,20 +104,30 @@ const App = () => {
                   initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                   whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
-                  className="group overflow-hidden rounded-[24px] border border-white/10 bg-card/60"
+                  className="group overflow-hidden rounded-[24px] border border-white/25 bg-card/70 shadow-lg shadow-slate-900/20"
                 >
-                  <div className="relative overflow-hidden">
-                    <img src={vehicle.image} alt={vehicle.name} loading="lazy" className="h-48 w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-black">{vehicle.price}</span>
+                  <div className="relative overflow-hidden bg-gradient-to-br from-white/20 via-slate-100/10 to-slate-900/20">
+                    <img
+                      src={vehicle.image}
+                      alt={vehicle.name}
+                      loading="lazy"
+                      className="h-56 w-full object-contain p-2 transition duration-500 group-hover:scale-[1.02]"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-900 shadow">
+                      {vehicle.price}
+                    </span>
                   </div>
                   <div className="p-4">
                     <h3 className="text-lg font-semibold text-white">{vehicle.name}</h3>
-                    <div className="mt-2 flex flex-wrap gap-2 text-xs text-orange-100">
+                    <p className="mt-1 text-sm font-semibold text-accent">Starting at {vehicle.price}</p>
+                    <div className="mt-2 flex flex-wrap gap-2 text-xs text-orange-50">
                       <span className="rounded-full border border-primary/40 px-2 py-1">5 Year Plan</span>
                       <span className="rounded-full border border-primary/40 px-2 py-1">Free Insurance</span>
                       <span className="rounded-full border border-primary/40 px-2 py-1">Brand New</span>
                     </div>
-                    <a href="#contact" className="btn-secondary mt-4 inline-block">Book Now</a>
+                    <button type="button" onClick={() => handleVehicleBookNow(vehicle)} className="btn-secondary mt-4 inline-block">
+                      Book Now
+                    </button>
                   </div>
                 </motion.article>
               ))}
@@ -122,11 +152,11 @@ const App = () => {
         <section className="py-16">
           <div className="section-wrap">
             <h2 className="text-3xl font-bold text-white md:text-4xl">Video Showcase</h2>
-            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
               {siteContent.media.videos.map((video, idx) => (
-                <div key={video} className="glass overflow-hidden rounded-[22px] p-3">
+                <div key={video} className="glass rounded-[22px] p-4">
                   <video
-                    className="h-80 w-full rounded-xl object-cover"
+                    className="h-[24rem] w-full rounded-xl bg-black/25 object-contain md:h-[28rem] lg:h-[32rem]"
                     src={video}
                     autoPlay
                     muted={mutedMap[idx]}
@@ -163,31 +193,43 @@ const App = () => {
           <div className="section-wrap grid gap-6 md:grid-cols-2">
             <div className="space-y-4">
               <h2 className="text-3xl font-bold text-white md:text-4xl">Contact DP Car World</h2>
-              <p className="text-white/80">{siteContent.contact.address}</p>
-              <p className="text-white/80">Phone: {siteContent.contact.phones.join(" / ")}</p>
-              <p className="text-white/80">Email: {siteContent.contact.email}</p>
+              <p className="text-white/95">{siteContent.contact.address}</p>
+              <p className="text-white/95">Phone: {siteContent.contact.phones.join(" / ")}</p>
+              <p className="text-white/95">Email: {siteContent.contact.email}</p>
               <p className="text-sm text-primary">{siteContent.contact.delivery}</p>
               <img src="/assets/images/creative-3.jpeg" alt="DP Car World contact" loading="lazy" className="w-full rounded-[22px] border border-white/10 object-cover" />
             </div>
-            <ContactForm vehicles={siteContent.vehicles} onToast={setToastWithDismiss} />
+            <ContactForm vehicles={siteContent.vehicles} contact={siteContent.contact} onToast={setToastWithDismiss} />
           </div>
         </section>
       </main>
 
       <a
+        href={siteContent.contact.instagram}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-44 right-5 z-40 inline-flex h-14 w-14 items-center justify-center overflow-visible rounded-full bg-gradient-to-br from-pink-500 via-fuchsia-500 to-orange-400 text-white shadow-lg shadow-pink-500/50 transition hover:-translate-y-1"
+        aria-label="Open Instagram"
+      >
+        <span className="ring-soft pointer-events-none absolute -inset-2 rounded-full border-2 border-pink-300/70" />
+        <Instagram size={24} className="relative z-10" />
+      </a>
+
+      <a
         href={`https://wa.me/91${siteContent.contact.whatsapp}`}
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-24 right-5 z-40 rounded-full bg-success p-3 text-black shadow-lg transition hover:-translate-y-1"
+        className="fixed bottom-24 right-5 z-40 inline-flex h-14 w-14 items-center justify-center overflow-visible rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/50 transition hover:-translate-y-1 hover:bg-[#1EBE5D]"
         aria-label="Chat on WhatsApp"
       >
-        <MessageCircle size={22} />
+        <span className="ring-soft pointer-events-none absolute -inset-2 rounded-full border-2 border-[#6EE7A6]/80" />
+        <WhatsAppIcon size={24} className="relative z-10" />
       </a>
 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-base/95 p-2 md:hidden">
         <div className="mx-auto flex max-w-md items-center justify-between gap-2">
           <a href={`tel:${siteContent.contact.phones[0]}`} className="btn-secondary flex-1 py-2 text-center text-xs">Call Now</a>
-          <a href={`https://wa.me/91${siteContent.contact.whatsapp}`} target="_blank" rel="noreferrer" className="btn-secondary flex-1 py-2 text-center text-xs">WhatsApp</a>
+          <a href={`https://wa.me/91${siteContent.contact.whatsapp}`} target="_blank" rel="noreferrer" className="btn-whatsapp flex-1 py-2 text-center text-xs">WhatsApp</a>
           <a href="#contact" className="btn-primary flex-1 py-2 text-center text-xs">Book Car</a>
         </div>
       </div>

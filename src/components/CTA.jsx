@@ -11,7 +11,7 @@ const CTA = () => (
       >
         <div className="absolute inset-0 -z-10 animate-pulseGlow bg-[radial-gradient(circle_at_center,rgba(255,107,0,0.25),transparent_60%)]" />
         <h3 className="text-2xl font-bold text-white md:text-4xl">Ready to Upgrade to a Brand-New Car?</h3>
-        <p className="mx-auto mt-2 max-w-2xl text-sm text-white/75 md:text-base">Talk to DP Car World today and get a personalized vehicle plan within minutes.</p>
+        <p className="mx-auto mt-2 max-w-2xl text-sm md:text-base" style={{ color: "#FFFFFF" }}>Talk to DP Car World today and get a personalized vehicle plan within minutes.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href="#contact" className="btn-primary">Request Callback</a>
           <a href="#vehicles" className="btn-secondary">Browse Cars</a>
