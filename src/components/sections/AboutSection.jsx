@@ -16,6 +16,9 @@ const AboutSection = () => (
           <li className="flex items-center gap-2"><Award size={16} className="text-primary" />Transparent pricing and agreement clarity</li>
           <li className="flex items-center gap-2"><Building2 size={16} className="text-primary" />Designed for families and professionals</li>
           <li className="flex items-center gap-2"><MapPin size={16} className="text-primary" />{siteContent.contact.delivery}</li>
+          {siteContent.highlights.map((item) => (
+            <li key={item} className="flex items-center gap-2"><ShieldCheck size={16} className="text-primary" />{item}</li>
+          ))}
         </ul>
       </motion.div>
       <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }} className="grid grid-cols-2 gap-4">

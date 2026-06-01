@@ -197,6 +197,11 @@ const App = () => {
               <p className="text-white/95">Phone: {siteContent.contact.phones.join(" / ")}</p>
               <p className="text-white/95">Email: {siteContent.contact.email}</p>
               <p className="text-sm text-primary">{siteContent.contact.delivery}</p>
+              <ul className="space-y-2 text-sm text-white/95">
+                {siteContent.offers.map((offer) => (
+                  <li key={offer} className="rounded-lg border border-white/20 bg-white/10 px-3 py-2">{offer}</li>
+                ))}
+              </ul>
               <img src="/assets/images/creative-3.jpeg" alt="DP Car World contact" loading="lazy" className="w-full rounded-[22px] border border-white/10 object-cover" />
             </div>
             <ContactForm vehicles={siteContent.vehicles} contact={siteContent.contact} onToast={setToastWithDismiss} />

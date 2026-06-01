@@ -1,4 +1,4 @@
-const siteContent = {
+﻿const siteContent = {
   brand: {
     name: "DP Car World",
     tagline: "Smart Driving. Smarter Investment.",
@@ -43,7 +43,30 @@ const siteContent = {
     { title: "5 Years Free Insurance", description: "Insurance included for full agreement period.", badge: "No Extra Cost" },
     { title: "No EMI, No Interest", description: "No monthly burden and no hidden financing charges.", badge: "Stress Free" },
   ],
-  process: [
+  highlights: [
+    "10+ years old trusted company",
+    "More than 16,000 happy customers across Pan India",
+    "Easy paperwork support",
+    "All 5-year assistance support",
+    "Your travel partner",
+  ],
+  offers: [
+    "Booking amount starts at â‚¹50,000 for waiting-list cars",
+    "Government employee: â‚¹10,000 instant discount",
+    "â‚¹10,000 discount for agreement in female name",
+  ],
+  benefitPoints: [
+    { badge: "Trusted", title: "10+ Years Trusted Company", description: "Established and trusted by customers for over a decade." },
+    { badge: "Pan India", title: "16,000+ Happy Customers", description: "Serving more than 16,000 satisfied customers across Pan India." },
+    { badge: "Doorstep", title: "Door Delivery Available", description: "Door delivery support available for eligible locations and models." },
+    { badge: "Booking", title: "₹50,000 Booking Start", description: "Booking amount starts at ₹50,000 for waiting-list cars." },
+    { badge: "Coverage", title: "Multi-City Delivery", description: "Delhi, Gurgaon, Raipur, Cuttack, Vishakhapatnam, and all MP & Chhattisgarh." },
+    { badge: "Easy Process", title: "Easy Paperwork", description: "Simple and guided documentation with quick processing support." },
+    { badge: "Support", title: "5-Year Assistance", description: "End-to-end assistance support available throughout 5 years." },
+    { badge: "Govt Offer", title: "₹10,000 Govt Employee Discount", description: "Instant ₹10,000 discount for eligible government employees." },
+    { badge: "Special Offer", title: "₹10,000 Female Agreement Discount", description: "₹10,000 discount when agreement is in a female name." },
+    { badge: "Promise", title: "Your Travel Partner", description: "A long-term trusted mobility partner for your family and business needs." },
+  ],  process: [
     "Choose Your Car",
     "Documentation",
     "Vehicle Delivery",
@@ -52,23 +75,23 @@ const siteContent = {
     "Refund Process",
   ],
   vehicles: [
-    { name: "Swift", price: "₹4 Lakh", type: "Hatchback", image: "/assets/images/cars/grand-vitara-2.png" },
-    { name: "Baleno", price: "₹4.25 Lakh", type: "Hatchback", image: "/assets/images/cars/ertiga.png" },
-    { name: "Fronx", price: "₹4.50 Lakh", type: "SUV", image: "/assets/images/cars/fronx.png" },
-    { name: "Brezza LXi", price: "₹4.99 Lakh", type: "SUV", image: "/assets/images/cars/brezza-lxi.png" },
-    { name: "Brezza VXi", price: "₹5.50 Lakh", type: "SUV", image: "/assets/images/cars/brezza-vxi.png" },
-    { name: "Brezza ZXi", price: "₹6.50 Lakh", type: "SUV", image: "/assets/images/cars/brezza-zxi.png" },
-    { name: "Ertiga", price: "₹6.50 Lakh", type: "SUV", image: "/assets/images/cars/baleno.png" },
-    { name: "Grand Vitara", price: "₹6.50 Lakh", type: "SUV", image: "/assets/images/cars/grand-vitara.png" },
-    { name: "Bolero Neo", price: "₹5.99 Lakh", type: "SUV", image: "/assets/images/cars/bolero-neo.png" },
-    { name: "Hyryder", price: "₹6.70 Lakh", type: "SUV", image: "/assets/images/cars/hyryder.png" },
-    { name: "Nexon CNG", price: "₹6.20 Lakh", type: "SUV", image: "/assets/images/cars/nexon-cng.png" },
-    { name: "Nexon EV", price: "₹7.40 Lakh", type: "EV", image: "/assets/images/cars/nexon-ev.png" },
-    { name: "Tiago AMT CNG", price: "₹4.50 Lakh", type: "Hatchback", image: "/assets/images/cars/tiago-amt-cng.png" },
-    { name: "Scorpio Classic", price: "₹9.99 Lakh", type: "SUV", image: "/assets/images/cars/scorpio-classic.png" },
-    { name: "Scorpio N", price: "₹10/11/12 Lakh", type: "SUV", image: "/assets/images/cars/scorpio-n.png" },
-    { name: "Fortuner", price: "₹22.99 Lakh", type: "SUV", image: "/assets/images/cars/fortuner.png" },
-    { name: "Mahindra XUV (Sunroof)", price: "₹12 Lakh", type: "SUV", image: "/assets/images/cars/xuv700.png" },
+    { name: "Swift", price: "â‚¹4 Lakh", type: "Hatchback", image: "/assets/images/cars/grand-vitara-2.png" },
+    { name: "Baleno", price: "â‚¹4.25 Lakh", type: "Hatchback", image: "/assets/images/cars/ertiga.png" },
+    { name: "Fronx", price: "â‚¹4.50 Lakh", type: "SUV", image: "/assets/images/cars/fronx.png" },
+    { name: "Brezza LXi", price: "â‚¹4.99 Lakh", type: "SUV", image: "/assets/images/cars/brezza-lxi.png" },
+    { name: "Brezza VXi", price: "â‚¹5.50 Lakh", type: "SUV", image: "/assets/images/cars/brezza-vxi.png" },
+    { name: "Brezza ZXi", price: "â‚¹6.50 Lakh", type: "SUV", image: "/assets/images/cars/brezza-zxi.png" },
+    { name: "Ertiga", price: "â‚¹6.50 Lakh", type: "SUV", image: "/assets/images/cars/baleno.png" },
+    { name: "Grand Vitara", price: "â‚¹6.50 Lakh", type: "SUV", image: "/assets/images/cars/grand-vitara.png" },
+    { name: "Bolero Neo", price: "â‚¹5.99 Lakh", type: "SUV", image: "/assets/images/cars/bolero-neo.png" },
+    { name: "Hyryder", price: "â‚¹6.70 Lakh", type: "SUV", image: "/assets/images/cars/hyryder.png" },
+    { name: "Nexon CNG", price: "â‚¹6.20 Lakh", type: "SUV", image: "/assets/images/cars/nexon-cng.png" },
+    { name: "Nexon EV", price: "â‚¹7.40 Lakh", type: "EV", image: "/assets/images/cars/nexon-ev.png" },
+    { name: "Tiago AMT CNG", price: "â‚¹4.50 Lakh", type: "Hatchback", image: "/assets/images/cars/tiago-amt-cng.png" },
+    { name: "Scorpio Classic", price: "â‚¹9.99 Lakh", type: "SUV", image: "/assets/images/cars/scorpio-classic.png" },
+    { name: "Scorpio N", price: "â‚¹10/11/12 Lakh", type: "SUV", image: "/assets/images/cars/scorpio-n.png" },
+    { name: "Fortuner", price: "â‚¹22.99 Lakh", type: "SUV", image: "/assets/images/cars/fortuner.png" },
+    { name: "Mahindra XUV (Sunroof)", price: "â‚¹12 Lakh", type: "SUV", image: "/assets/images/cars/xuv700.png" },
   ],
   testimonials: [
     { name: "Amit Verma", location: "Raipur", vehicle: "Scorpio N", rating: 5, quote: "The 50% model felt too good to be true, but the process was smooth and professional." },
@@ -89,7 +112,7 @@ const siteContent = {
     instagram: "https://www.instagram.com/dp_car_world_01/",
     email: "mail.dpcarworld@gmail.com",
     address: "1-Kanchan Vihar Complex, Mohba Bazar to Sarona Road, Dumartalab, Raipur, Chhattisgarh 492099",
-    delivery: "Delivery from Delhi and Gurugram | Transport to Raipur: ?10,000",
+    delivery: "Delivery available in Delhi, Gurugram, Raipur, Cuttack, Vishakhapatnam, and all MP & Chhattisgarh.",
   },
   media: {
     images: ["/assets/images/creative-1.jpeg", "/assets/images/creative-2.jpeg", "/assets/images/creative-3.jpeg"],
@@ -98,3 +121,5 @@ const siteContent = {
 };
 
 export default siteContent;
+
+
