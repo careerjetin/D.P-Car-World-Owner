@@ -13,10 +13,10 @@ const ServiceCard = ({ service, index }) => (
     <span className="inline-block rounded-full border border-primary/40 px-3 py-1 text-xs text-orange-50">{service.badge}</span>
     <h3 className="mt-4 text-xl font-semibold text-white">{service.title}</h3>
     <p className="mt-2 text-sm text-white/95">{service.description}</p>
-    <div className="mt-4 flex items-center gap-2 text-primary">
+    <a href="#contact" className="btn-secondary mt-4 inline-flex items-center gap-2">
       <span className="text-sm">Know More</span>
       <ArrowUpRight size={16} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-    </div>
+    </a>
   </motion.article>
 );
 
